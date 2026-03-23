@@ -1,0 +1,89 @@
+﻿<h2>Bienvenido a tu perfil 🔥</h2>
+<p>Login exitoso</p>
+
+<script>
+    let tiempoInactivo = 0;
+    let limite = 15;        // tiempo total
+    let alertaAntes = 10;   // segundos antes de expirar
+
+    let alertaMostrada = false;
+
+    setInterval(function () {
+        tiempoInactivo++;
+
+        let tiempoFaltante = limite - tiempoInactivo;
+
+        // Mostrar alerta
+        if (tiempoInactivo >= limite - alertaAntes && !alertaMostrada) {
+            alertaMostrada = true;
+
+            document.getElementById("modalExpiracion").style.display = "flex";
+        }
+
+        // Actualizar contador en pantalla
+        if (alertaMostrada) {
+            if (tiempoFaltante < 0) tiempoFaltante = 0;
+
+            let contador = document.getElementById("contador");
+            if (contador) {
+                contador.innerText = tiempoFaltante;
+            }
+        }
+
+        // Expirar sesión
+        if (tiempoInactivo >= limite) {
+            window.location.href = "/Login?expirado=true";
+        }
+
+    }, 1000);
+
+    // Detectar actividad del usuario
+    document.onclick = resetTiempo;
+    document.onkeypress = resetTiempo;
+
+    function resetTiempo() {
+        tiempoInactivo = 0;
+    }
+
+    function extenderSesion() {
+        tiempoInactivo = 0;
+        alertaMostrada = false;
+
+        document.getElementById("modalExpiracion").style.display = "none";
+    }
+</script>
+
+
+
+<div id="modalExpiracion"
+     class="position-fixed top-0 start-0 w-100 h-100 justify-content-center align-items-center"
+     style="display:none; background: rgba(0,0,0,0.4); z-index:1050;">
+
+    <div class="bg-white p-4 rounded-3 shadow w-75" style="max-width:800px;">
+
+        <div class="d-flex align-items-center justify-content-between">
+
+            <!-- IZQUIERDA -->
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center"
+                     style="width:40px; height:40px;">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+
+                <div>
+                    <h5 class="mb-1">Tu sesión está por expirar en <span id="contador">10</span> segundos.</h5>
+                    <p class="mb-0 text-muted">
+                        Para continuar , Seleccione Extender sesion
+                    </p>
+                </div>
+            </div>
+
+            <!-- BOTÓN -->
+            <button onclick="extenderSesion()" class="btn btn-warning ms-3">
+                Extender sesión
+            </button>
+
+        </div>
+
+    </div>
+</div>

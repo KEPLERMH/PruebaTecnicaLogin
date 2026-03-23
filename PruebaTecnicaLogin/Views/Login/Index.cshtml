@@ -1,0 +1,119 @@
+﻿
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+
+<style>
+    .card {
+        background-color: #ffffff;
+    }
+
+    .input-group-text {
+        border-right: 0;
+    }
+
+    .form-control {
+        border-left: 0;
+    }
+
+    .btn-primary {
+        background-color: #7fa2c9;
+        border: none;
+    }
+
+    .btn-primary:hover {
+            background-color: #6c8fb5;
+    }
+
+    
+    .alert-info {
+        background-color: #e7f1ff;
+        border-left: 5px solid #0d6efd;
+        color: #084298;
+    }
+
+</style>
+
+
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+
+    <div class="card border-0 shadow-sm p-4" style="width: 380px; border-radius: 12px;">
+
+        <h5 class="text-center mb-4 fw-semibold">Iniciar sesión</h5>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
+                <div class="alert alert-info d-flex align-items-center gap-2 shadow rounded-3">
+                    <span><i class="bi bi-info-circle"></i></span>
+                    <span>@ViewBag.Message</span>
+                </div>
+            </div>
+        }
+
+        <form method="post">
+
+            <!-- DNI / CE -->
+            <div class="btn-group w-100 mb-3" role="group">
+                <input type="radio" class="btn-check" name="documentType" id="dni" value="DNI" checked>
+                <label class="btn btn-outline-secondary w-50" for="dni">DNI</label>
+
+                <input type="radio" class="btn-check" name="documentType" id="ce" value="CE">
+                <label class="btn btn-outline-secondary w-50" for="ce">CE</label>
+            </div>
+
+            <!-- Usuario -->
+            <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-person"></i>
+                    </span>
+                    <input type="text" name="documentNumber" class="form-control" placeholder="Ingresar usuario" required>
+                </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="mb-2">
+                <label class="form-label">Contraseña</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-lock"></i>
+                    </span>
+                    <input type="password" name="password" class="form-control" placeholder="Ingresar contraseña" required>
+                    
+                </div>
+            </div>
+
+            <!-- Olvidó contraseña -->
+            <div class="mb-3">
+                <a href="#" class="small text-primary text-decoration-none">
+                    ¿Olvidó su contraseña?
+                </a>
+            </div>
+
+            <!-- Botón -->
+            <button class="btn btn-primary w-100 py-2" style="border-radius:8px;">
+                Ingresar
+            </button>
+        </form>
+
+        @if (ViewBag.Mensaje != null) { <div class="alert alert-danger mt-3"> @ViewBag.Mensaje </div> }
+        <!-- Soporte -->
+        <div class="mt-4 p-3 rounded-3 bg-light d-flex align-items-center gap-3">
+            <div class="bg-primary bg-opacity-10 p-2 rounded-circle">
+                🎧
+            </div>
+            <div class="small">
+                ¿Necesita ayuda?,
+                <a href="#" class="text-primary text-decoration-none">
+                    contacte con el área de soporte.
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
